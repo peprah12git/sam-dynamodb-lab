@@ -15,3 +15,10 @@ cloudformation_execution_role = "arn:aws:iam::825765391206:role/aws-sam-cli-mana
 artifacts_bucket = "sam-dynamodb-lab-artifacts-dev-825765391206"
 image_repository = ""
 region = "eu-central-1"
+
+[prod.pipeline_bootstrap.parameters]
+pipeline_execution_role = "arn:aws:iam::825765391206:role/aws-sam-cli-managed-prod-pipe-PipelineExecutionRole-CP5Rpd5p6QRn"
+cloudformation_execution_role = "arn:aws:iam::825765391206:role/aws-sam-cli-managed-prod--CloudFormationExecutionRo-0trKSI9RbDQu"
+artifacts_bucket = "sam-dynamodb-lab-artifacts-prod-825765391206"
+image_repository = ""
+region = "eu-central-1"
