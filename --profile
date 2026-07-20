@@ -1,0 +1,20 @@
+
+	Deploying with following values
+	===============================
+	Stack name                   : sam-dynamodb-lab-dev
+	Region                       : eu-central-1
+	Confirm changeset            : False
+	Disable rollback             : False
+	Deployment s3 bucket         : None
+	Capabilities                 : ["CAPABILITY_IAM"]
+	Parameter overrides          : {"Environment": "dev"}
+	Signing Profiles             : {}
+
+Initiating deployment
+=====================
+
+
+
+Waiting for changeset to be created..
+
+No changes to deploy. Stack sam-dynamodb-lab-dev is up to date
