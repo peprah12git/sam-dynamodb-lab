@@ -7,6 +7,7 @@ capabilities = "CAPABILITY_IAM"
 parameter_overrides = "Environment=dev"
 confirm_changeset = false
 fail_on_empty_changeset = false
+profile = "Peprah"
 
 [prod.deploy.parameters]
 stack_name = "sam-dynamodb-lab-prod"
@@ -15,3 +16,4 @@ capabilities = "CAPABILITY_IAM"
 parameter_overrides = "Environment=prod"
 confirm_changeset = false
 fail_on_empty_changeset = false
+profile = "Peprah"
