@@ -1,15 +1,48 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: SAM DynamoDB lab - dev/prod table with GSIs
+Description: SAM DynamoDB lab - Students table with GSIs
+
+Parameters:
+  Environment:
+    Type: String
+    AllowedValues: [dev, prod]
+    Description: Deployment environment
 
 Resources:
-  LabTable:
+  StudentsTable:
     Type: AWS::DynamoDB::Table
     Properties:
+      TableName: !Sub "students-table-${Environment}"
       BillingMode: PAY_PER_REQUEST
+      TableClass: STANDARD_INFREQUENT_ACCESS
       AttributeDefinitions:
-        - AttributeName: pk
+        - AttributeName: studentId
+          AttributeType: S
+        - AttributeName: programId
+          AttributeType: S
+        - AttributeName: status
           AttributeType: S
       KeySchema:
-        - AttributeName: pk
+        - AttributeName: studentId
           KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: programId-index
+          KeySchema:
+            - AttributeName: programId
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+        - IndexName: status-index
+          KeySchema:
+            - AttributeName: status
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+Outputs:
+  StudentsTableName:
+    Description: Students DynamoDB table name
+    Value: !Ref StudentsTable
+  StudentsTableArn:
+    Description: Students DynamoDB table ARN
+    Value: !GetAtt StudentsTable.Arn
