@@ -7,7 +7,6 @@ capabilities = "CAPABILITY_IAM"
 parameter_overrides = "Environment=dev"
 confirm_changeset = false
 fail_on_empty_changeset = false
-profile = "Peprah"
 s3_bucket = "sam-dynamodb-lab-artifacts-dev-825765391206"
 
 [prod.deploy.parameters]
@@ -17,5 +16,4 @@ capabilities = "CAPABILITY_IAM"
 parameter_overrides = "Environment=prod"
 confirm_changeset = false
 fail_on_empty_changeset = false
-profile = "Peprah"
 s3_bucket = "sam-dynamodb-lab-artifacts-prod-825765391206"
