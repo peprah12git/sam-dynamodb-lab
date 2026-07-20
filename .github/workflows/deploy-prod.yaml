@@ -37,5 +37,6 @@ jobs:
         run: |
           sam deploy \
             --config-env prod \
+            --role-arn arn:aws:iam::825765391206:role/aws-sam-cli-managed-prod--CloudFormationExecutionRo-0trKSI9RbDQu \
             --no-confirm-changeset \
             --no-fail-on-empty-changeset
