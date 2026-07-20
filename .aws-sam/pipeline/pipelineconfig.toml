@@ -1,0 +1,17 @@
+version = 0.1
+
+[default.pipeline_bootstrap.parameters]
+oidc_provider_url = "https://token.actions.githubusercontent.com"
+oidc_client_id = "sts.amazonaws.com"
+github_org = "peprah12git"
+github_repo = "sam-dynamodb-lab"
+deployment_branch = "main"
+oidc_provider = "github-actions"
+permissions_provider = "OpenID Connect (OIDC)"
+
+[dev.pipeline_bootstrap.parameters]
+pipeline_execution_role = "arn:aws:iam::825765391206:role/aws-sam-cli-managed-dev-pipel-PipelineExecutionRole-vMg6fofrdvEc"
+cloudformation_execution_role = "arn:aws:iam::825765391206:role/aws-sam-cli-managed-dev-p-CloudFormationExecutionRo-akjgidaAo4Zt"
+artifacts_bucket = "sam-dynamodb-lab-artifacts-dev-825765391206"
+image_repository = ""
+region = "eu-central-1"
